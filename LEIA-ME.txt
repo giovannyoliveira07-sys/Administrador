@@ -1,0 +1,14 @@
+SILE – SEMED Portel 2027 | versão 1.5
+Instalação nova: Python 3.11+, pip install -r requirements.txt.
+Defina SECRET_KEY aleatória longa, ADMIN_EMAIL, ADMIN_PASSWORD (12+ caracteres), DATABASE em volume persistente.
+Execute gunicorn --bind 0.0.0.0:8000 app:app atrás de HTTPS.
+Teste local: HTTPS=0 flask --app app run.
+41 unidades: 19 Campo, 15 Cidade, 7 Educação Infantil. Somente Campo permite anexas. Educação Infantil: docentes 100h ou 200h. A SEMED cria contas vinculadas à unidade.
+Versão 1.5: apoio sem carga horária, campo oculto, CSV sem horas para apoio, contagem de profissionais de apoio por matrícula. Zero interno apenas para compatibilidade com cálculos. Professores e equipe gestora mantêm saldos independentes. Regime obrigatório para todos.
+Use banco novo. Bancos da versão 1.4 exigem migração manual com backup: remover orçamento de apoio, recalcular orçamento geral e converter horas de apoio a zero com nova restrição da tabela allocations. Não substitua dados existentes.
+Saldo ainda consolidado por referência; saldo individual por anexa, notificações, comparativos e sincronização instantânea pendentes. Painel recarrega a cada 15 segundos quando não há edição. Exportação CSV e impressão PDF.
+Validação de sintaxe apenas: Flask indisponível neste ambiente. Antes de produção: testes de autorização e concorrência, HTTPS, backups, LGPD, proteção contra tentativas de login e recuperação de senha. SQLite exige instância única e disco persistente.
+
+Versão 1.6: Professor de Apoio integra o quadro docente, com 100h fixas por lotação, inclusive na Educação Infantil. O saldo docente e o limite individual de 200h são validados no servidor. Não requer alteração de esquema em relação à versão 1.5.
+
+Versão 1.7: campo turma para Professor de Apoio (100h por turma; limite geral 200h), central de relatórios sintético/analítico com filtros, frequência diária por matrícula/unidade/categoria e competência mensal, extras em minutos somente para apoio, CSV e impressão. Frequência não registrada não equivale a presença. Registros de frequência preservam nome/regime/função na primeira gravação. A lista mensal inclui lotação atual e registros históricos existentes; ainda não há vigência histórica completa de lotações, fechamento mensal, cálculo de folha de pagamento ou relatórios comparativos históricos. Faça backup antes da atualização. Migração aditiva automática cria turma e tabela attendance; lotações antigas de apoio docente precisam de identificação manual das turmas. Testes de integração pendentes (Flask indisponível neste ambiente).
